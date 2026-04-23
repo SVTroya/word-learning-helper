@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+    --background: #ffffff;
+    --foreground: #171717;
+}
+
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+}
+
+@theme inline {
+    --color-button: #9cb1ad;
+    --color-button-hover: #8a9c98;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-schibsted-grotesk: var(--font-schibsted-grotesk), Arial, Helvetica, sans-serif;
+    --font-martian-mono: var(--font-martian-mono), Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ececec;
+    }
+}
+
+@layer base {
+    * {
+
+    }
+
+    body {
+        @apply font-schibsted-grotesk
+    }
+
+    h1 {
+        @apply font-martian-mono text-3xl;
+    }
+
+    ul {
+        @apply text-2xl list-none flex flex-col gap-2;
+
+        li {
+            @apply pt-2 pb-2;
+        }
+    }
+
+    p {
+        @apply text-justify
+    }
+}
+
+@layer components {
+    .main_menu {
+        @apply mt-8 flex flex-col gap-2;
+
+        ul {
+            @apply items-center;
+
+            li {
+                @apply text-4xl font-semibold;
+            }
+        }
+    }
+
+    .dictionary {
+        ul {
+            @apply p-6;
+
+            li {
+                @apply border border-gray-400 rounded-sm shadow-xl pl-2;
+            }
+        }
+    }
+}
